@@ -1,0 +1,17 @@
+{
+  "name": "web-alert-bot",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.js",
+    "once": "node src/index.js --once",
+    "test-notify": "node src/index.js --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "nodemailer": "^7.0.0"
+  }
+}
