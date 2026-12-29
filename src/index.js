@@ -1,4 +1,4 @@
- require('dotenv').config();
+require('dotenv').config();
 
 const { PAGE, getAnnouncements } = require('./scraper');
 const storage = require('./storage');
@@ -19,6 +19,10 @@ async function check() {
   } else if (matches.length) {
     await notify(`${matches.length} new or updated announcement(s):\n` +
       `${matches.map(a => a.title).join('\n')}\n\n${PAGE}`);
+  }
+
+  if (seen !== null && !matches.length) {
+    await notify(`✅ Checked ${items.length} announcements. Nothing new.`);
   }
 
   // Saved only after sending succeeds, so a failed message is retried
